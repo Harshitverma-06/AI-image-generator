@@ -11,40 +11,43 @@ async function generateImage() {
     NoPrompt.textContent = "Please describe the image you would like to generate.";
     NoPrompt.classList.add("No-prompt")
     document.getElementById("result").appendChild(NoPrompt)
-    return
   }
-  loader.style.display = "block";
-  const form = new FormData();
-  form.append("prompt", prompt);
-  try {
-    const res = await fetch("https://clipdrop-api.co/text-to-image/v1", {
-      method: "POST",
-      headers: { "x-api-key": API_KEY },
-      body: form,
-    });
-
-    if (!res.ok)
-      throw new Error(`<div class="error">Image generation Failed</div>`);
-
-    const blob = await res.blob();
-    const imageURL = URL.createObjectURL(blob);
-
-    loader.style.display = "none";
-    document.getElementById("result").innerHTML = `
-    <div class="image-box" id="image-container">
-                <div class="function-btns">
-                    <button class="download-btn" onclick="downloadImage('${imageURL}')"><i class="fa-solid fa-download"></i></button>
-                    <button class="delete-btn" onclick="deleteImage()"><i class="fa-solid fa-trash"></i></button>
-                </div>
-                <img id="generated-image" src="${imageURL}" >
-            </div>
-    `;
+  else {
+    document.getElementById("result").innerHTML = ""
+    loader.style.display = "block";
+    const form = new FormData();
+    form.append("prompt", prompt);
+    try {
+      const res = await fetch("https://clipdrop-api.co/text-to-image/v1", {
+        method: "POST",
+        headers: { "x-api-key": API_KEY },
+        body: form,
+      });
+      
+      if (!res.ok)
+        throw new Error(`<div class="error">Image generation Failed</div>`);
+      
+      const blob = await res.blob();
+      const imageURL = URL.createObjectURL(blob);
+      
+      loader.style.display = "none";
+      document.getElementById("result").innerHTML = `
+      <div class="image-box" id="image-container">
+      <div class="function-btns">
+      <button class="download-btn" onclick="downloadImage('${imageURL}')"><i class="fa-solid fa-download"></i></button>
+      <button class="delete-btn" onclick="deleteImage()"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      <img id="generated-image" src="${imageURL}" >
+      </div>
+      `;
+      document.querySelector("#prompt").value = "";
   } catch (err) {
     loader.style.display = "none";
     document.getElementById(
       "result"
     ).innerHTML = `<div class="error">${err.message}</div>`;
     console.log(err);
+  }
   }
 }
 
