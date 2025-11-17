@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI IMAGE GENERATOR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="header">
+        <p>AI Image GENERATOR</p>
+        <button onclick="switchTheme()" class="theme-toggle"><img class="themeImage" src="moon.png"></button>
+    </header>
+
+    <main id="main-container">
+        <div class="search-box">
+            <input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="prompt" placeholder="Describe the image you'd like to generate...">
+            <button onclick="generateImage()"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        
+        <div id="result" class="result-container">
+            <div class="loading"></div>
+            <!-- <div class="image-box" id="image-container">
+                <div class="function-btns">
+                    <button class="download-btn" onclick="downloadImage()"><i class="fa-solid fa-download"></i></button>
+                    <button class="delete-btn" onclick="deleteImage()"><i class="fa-solid fa-trash"></i></button>
+                </div>
+                <img id="generated-image" src="https://media.formula1.com/image/upload/t_16by9South/c_lfill,w_3392/q_auto/v1740000000/trackside-images/2023/F1_Grand_Prix_of_United_States___Sprint/1749026326.webp" >
+            </div> -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
